@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Matter</title>
+  <title>物质</title>
   <link rel="stylesheet" href="css.css" />
 </head>
 <body>
@@ -23,8 +23,8 @@
 <div id="realityShopModal" class="modal hidden">
     <div class="modal-content">
       <span class="closeBtn" onclick="closeRealityShop()">×</span>
-      <h2>Магазин Слитых Реальностей</h2>
-      <p>Текущие слияния: <span id="realityShopResets">0</span></p>
+      <h2>现实融合商店</h2>
+      <p>当前融合次数： <span id="realityShopResets">0</span></p>
       <ul id="realityShopList" class="shop-list"></ul>
     </div>
   </div>
@@ -39,14 +39,14 @@
   <div id="realityVortex">🌌</div>
 </div>
 
-<button id="openShopBtn" class="hidden" title="Открыть магазин">🛒</button>
-<button id="openRealityShopBtn" class="floating-btn hidden" title="Магазин Реальностей">🌌</button>
+<button id="openShopBtn" class="hidden" title="打开商店">🛒</button>
+<button id="openRealityShopBtn" class="floating-btn hidden" title="现实商店">🌌</button>
 
 <div id="shopModal" class="modal hidden">
   <div class="modal-content">
     <span class="closeBtn" onclick="closeShop()">&times;</span>
-    <h2>Премиум-магазин</h2>
-    <p><strong>Очки дестилляции (ОД):</strong> <span id="shopPoints">0</span></p>
+    <h2>高级商店</h2>
+    <p><strong>蒸馏点数（DP）：</strong> <span id="shopPoints">0</span></p>
     <ul id="shopList"></ul>
   </div>
 </div>
@@ -54,13 +54,13 @@
 <div id="infoModal" class="modal hidden">
   <div class="modal-content">
     <span class="closeBtn" onclick="closeDistillInfo()">&times;</span>
-    <h2>О дестилляции</h2>
+    <h2>关于蒸馏</h2>
     <p>
-      Дестилляция - это сброс всей материи в обмен на Очки Дестилляции (ОД).<br>
-      Ты сохраняешь генераторы, апгрейды, ачивки и прогресс.<br><br>
-      Очки можно потратить в престиж-магазине на перманентные усиления.<br>
-      Чем больше материи ты накопишь - тем больше получишь очков.<br><br>
-      Формула получения очков: <code>sqrt(материя / 1e6)</code>
+      蒸馏会重置所有物质，并换取蒸馏点数（DP）。<br>
+      你会保留生成器、升级、成就和进度。<br><br>
+      点数可在声望商店中用于购买永久强化。<br>
+      积累的物质越多，获得的点数越多。<br><br>
+      点数公式：<code>sqrt(物质 / 1e6)</code>
     </p>
   </div>
 </div>
@@ -68,35 +68,35 @@
 <div id="realityInfoModal" class="modal hidden">
     <div class="modal-content">
       <span class="closeBtn" onclick="closeRealityInfo()">&times;</span>
-      <h2>О Слияниях Реальностей</h2>
+      <h2>关于现实融合</h2>
       <p>
-        Слияние Реальностей - это жёсткий престиж, который сбрасывает всё:
+        现实融合是一种硬重置声望，会重置以下全部内容：
         <ul>
-          <li>Материю</li>
-          <li>Генераторы</li>
-          <li>Очки Дестилляции и их апгрейды</li>
+          <li>物质</li>
+          <li>生成器</li>
+          <li>蒸馏点数及其升级</li>
         </ul>
         <br/>
-        Но при этом ты получаешь <strong>множитель ко всему производству</strong>, который накапливается.
+        但你会获得可叠加的<strong>全局生产倍率</strong>。
         <br/><br/>
-        Множитель рассчитывается от общего количества собранной материи за всё время:
+        倍率根据历史累计获得的物质总量计算：
         <br/>
         <code>x = floor((totalMatter / 1e6)^0.25)</code>
         <br/><br/>
-        Чем больше ты накопишь, тем больше будет буст.
+        积累得越多，加成越高。
         <br/>
-        Бусты складываются, и остаются навсегда.
+        加成会叠加，并永久保留。
       </p>
     </div>
   </div>  
 
-<h1 id="glitchTitle">Matter</h1>
+<h1 id="glitchTitle">物质</h1>
 <div id="gameContainer">
   <div id="leftPanel">
       <section id="manualClickSection">
-          <h2>Материя: <span id="matter">0</span></h2>
-          <p id="matterRate" style="color: #888; font-size: 0.9rem; text-align: center; margin-top: -10px;">Производство: 0/сек</p>
-          <button id="generateMatterBtn">Генерировать материю</button>
+          <h2>物质： <span id="matter">0</span></h2>
+          <p id="matterRate" style="color: #888; font-size: 0.9rem; text-align: center; margin-top: -10px;">生产：0/秒</p>
+          <button id="generateMatterBtn">生成物质</button>
       </section>
         
       <div id="generatorsContainer"></div>
@@ -104,19 +104,19 @@
     
   <div id="rightPanel">
     <div id="menuTabs">
-      <button class="tabBtn" data-tab="prestige">💠 Престиж</button>
-      <button class="tabBtn" data-tab="achievements">🏆 Достижения</button>
-      <button class="tabBtn" data-tab="stats">📊 Статистика</button>
-      <button class="tabBtn" data-tab="settings">⚙️ Настройки</button>
+      <button class="tabBtn" data-tab="prestige">💠 声望</button>
+      <button class="tabBtn" data-tab="achievements">🏆 成就</button>
+      <button class="tabBtn" data-tab="stats">📊 统计</button>
+      <button class="tabBtn" data-tab="settings">⚙️ 设置</button>
     </div>
     <div id="tabContent">
-      <p>Выберите вкладку справа.</p>
+      <p>请选择右侧标签页。</p>
     </div>
   </div>
 </div>
 
 <footer class="fade-in">
-  <div class="kostylara"><p>✨ Создатель: Swino4ka</p> <a href="https://boosty.to/swino4ka/donate" target="_blank"><img class="boosty" src="https://img.shields.io/badge/Support_on_Boosty-F9690E?style=for-the-badge&logo=boosty&logoColor=white" alt="Поддержать на Boosty"></a></div>
+  <div class="kostylara"><p>✨ 作者：Swino4ka</p> <a href="https://boosty.to/swino4ka/donate" target="_blank"><img class="boosty" src="https://img.shields.io/badge/Support_on_Boosty-F9690E?style=for-the-badge&logo=boosty&logoColor=white" alt="在 Boosty 支持作者"></a></div>
   <div class="links">
     <a href="https://discord.com/users/472393576010088449">Discord</a>
     <a href="https://t.me/Swino4ka">Telegram</a>

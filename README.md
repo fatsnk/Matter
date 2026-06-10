@@ -1,152 +1,152 @@
-# Matter
+# 物质（Matter）
 
-An idle/incremental web game built with HTML, CSS and JavaScript, inspired by Antimatter Dimensions. Generate Matter, buy Generators, prestige via Distillation to earn permanent upgrades, and eventually perform Reality Merges for ever‑greater boosts.
+一款使用 HTML、CSS 和 JavaScript 构建的放置/增量网页游戏，灵感来自 Antimatter Dimensions。生成物质、购买生成器，通过蒸馏声望获得永久升级，并最终进行现实融合以取得更强加成。
 
-The project is also hosted on itch.io! Go check it: https://swino4ka.itch.io/matter
+本项目也托管在 itch.io： https://swino4ka.itch.io/matter
 
-## Table of Contents
+## 目录
 
-- [Demo](#demo)  
-- [Features](#features)  
-- [Installation](#installation)  
-- [Usage](#usage)  
-- [Game Mechanics](#game-mechanics)  
-  - [Matter & Generators](#matter--generators)  
-  - [Distillation (Prestige)](#distillation-prestige)  
-  - [Reality Merges (Hard Prestige)](#reality-merges-hard-prestige)  
-  - [Shop & Upgrades](#shop--upgrades)  
-  - [Achievements](#achievements)  
-- [Controls](#controls)  
-- [Customization & Translation](#customization--translation)  
-- [Development](#development)  
-- [Contributing](#contributing)  
-- [License](#license)  
-- [Contact & Support](#contact--support)  
+- [演示](#演示)  
+- [功能](#功能)  
+- [安装](#安装)  
+- [使用](#使用)  
+- [游戏机制](#游戏机制)  
+  - [物质与生成器](#物质与生成器)  
+  - [蒸馏（声望）](#蒸馏声望)  
+  - [现实融合（硬重置声望）](#现实融合硬重置声望)  
+  - [商店与升级](#商店与升级)  
+  - [成就](#成就)  
+- [操作](#操作)  
+- [翻译](#翻译)  
+- [开发](#开发)  
+- [贡献](#贡献)  
+- [许可证](#许可证)  
+- [联系与支持](#联系与支持)  
 
-## Demo
+## 演示
 
-Open the index.html file in any browser. All progress is saved to localStorage; no server is required.
-Use google chrome for the best expirience.
-To play the game in your language: Right click the page -> Translate to (your language name)
+在任意浏览器中打开 index.html。所有进度都会保存到 localStorage，无需服务器。
+建议使用 Google Chrome 以获得最佳体验。
+中文版本已内置；如需其他语言，可右键页面并使用浏览器翻译。
 
-## Features
+## 功能
 
-- Idle & clicker gameplay: generate Matter manually or automatically via Generators  
-- Prestige system: reset your progress with Distillation to earn Distillation Points (DP) for permanent upgrades  
-- Hard Prestige: perform Reality Merges to reset everything for a permanent production multiplier  
-- Upgrade shop: spend DP on boosts (unlock Generator 5, reduce costs, boost generator output, etc.)  
-- Achievements: 30+ achievements, including secret ones (“Master of Rest”, “Simulation Glitch”)  
-- Dynamic UI effects: glitching title, confetti bursts, floating click effects, animated backgrounds  
-- Responsive & themed: dark, cosmic‑themed design with smooth CSS animations  
+- 放置与点击玩法：手动生成物质，或通过生成器自动生产  
+- 声望系统：通过蒸馏重置进度，获得可购买永久升级的蒸馏点数（DP）  
+- 硬重置声望：进行现实融合，重置一切并获得永久生产倍率  
+- 升级商店：花费 DP 购买加成（解锁 5 级生成器、降低成本、提升产量等）  
+- 成就系统：30+ 个成就，包括隐藏成就（“静止大师”“模拟错误”）  
+- 动态界面效果：故障标题、彩纸爆发、点击浮动数字、动画背景  
+- 响应式主题：深色宇宙风设计与流畅 CSS 动画  
 
-## Installation
+## 安装
 
-1. Clone / Download the repository  
+1. 克隆/下载仓库  
     
     git clone https://github.com/Swino4ka/matter.git  
     cd matter
 
-   OR
+   或
 
-   Download source code from the latest release.
+   从最新 Release 下载源代码。
 
-3. Open locally  
-   - Double‑click `index.html` in your file explorer  
-   - Or serve via a local HTTP server:  
+3. 本地打开  
+   - 在文件管理器中双击 `index.html`  
+   - 或通过本地 HTTP 服务器运行：  
        
        npx http-server .  
-       (Then navigate to http://localhost:8080)  
+       （然后访问 http://localhost:8080）  
 
-4. Play! All data is stored in your browser; clearing cache will reset progress.
+4. 开始游玩！所有数据都存储在浏览器中；清除缓存会重置进度。
 
-## Usage
+## 使用
 
-- Click “Generate Matter” or let your Generators produce Matter per second  
-- Open the Prestige tab to see how many DP you can earn  
-- After accumulating DP, open the Premium Shop to buy upgrades  
-- Unlock Reality Merges to access hard‑prestige once you purchase “Слияния Реальностей”  
-- Track your progress and secrets in the Achievements tab  
+- 点击“生成物质”，或让生成器每秒自动生产物质  
+- 打开“声望”标签页查看可获得的 DP  
+- 积累 DP 后，打开高级商店购买升级  
+- 购买“现实融合”后，解锁硬重置声望  
+- 在“成就”标签页追踪进度与隐藏目标  
 
-## Game Mechanics
+## 游戏机制
 
-### Matter & Generators
+### 物质与生成器
 
-- Matter is your primary resource  
-- Generators 1–4 produce Matter automatically; each higher Generator multiplies production by 1.02^n  
-- Clicking the Generate Matter button yields manual Matter equal to Generator 1’s base production × all boosts  
+- 物质是你的主要资源  
+- 1–4 级生成器会自动生产物质；更高级生成器会按 1.02^n 提升产量  
+- 点击“生成物质”获得的手动收益等于 1 级生成器基础产量 × 所有加成  
 
-### Distillation (Prestige)
+### 蒸馏（声望）
 
-- Formula:  
+- 公式：  
     
     DP = floor( sqrt( Matter / 1e6 ) )  
     
-- Resets only your current Matter; you keep Generators, upgrades, achievements, and totalMatter for Reality calculations  
+- 仅重置当前物质；你会保留生成器、升级、成就，以及用于现实计算的累计物质  
 
-### Reality Merges (Hard Prestige)
+### 现实融合（硬重置声望）
 
-- Unlocked by the “Reality Merge” upgrade (costs 10 DP)  
-- Formula:  
+- 通过“现实融合”升级解锁（花费 10 DP）  
+- 公式：  
     
     Boost = floor( ( totalMatter / 1e6 ) ^ 0.25 )  
     
-- Resets everything—Matter, Generators, DP, shop upgrades—while preserving totalMatter to accumulate more boosts  
+- 重置所有内容：物质、生成器、DP、商店升级；同时保留累计物质，用于继续叠加加成  
 
-### Shop & Upgrades
+### 商店与升级
 
-- Premium Shop (spend DP):  
-  - Unlock Generators 5–7  
-  - Boost each Generator 1–4 by ×1.2  
-  - Reduce all generator costs by 10%  
-  - Starter pack: start with 10 of Generator 1 after Distillation  
-  - Unlock Reality Merges 
-- Reality Shop (spend Reality Merges):  
-  - Time Accelerator (increase ticks per second from 10 to 13)  
-  - Additional future upgrades  
+- 高级商店（花费 DP）：  
+  - 解锁 5–7 级生成器  
+  - 将 1–4 级生成器分别提升 ×1.2  
+  - 所有生成器价格降低 10%  
+  - 开局包：蒸馏后初始拥有 10 个 1 级生成器  
+  - 解锁现实融合 
+- 现实商店（花费现实融合次数）：  
+  - 时间加速器（将每秒刻数从 10 提升到 13）  
+  - 后续更多升级  
 
-### Achievements
+### 成就
 
-- Over 30 achievements, including:  
-  - Milestones: accumulate ≥100 Matter, 1 k, 1 M, 1 B  
-  - Speedruns: Distill within 10 minutes  
-  - Return Challenges: reopen the game after one day  
-  - Secrets: idle 5 minutes, click empty space 10×, random glitch drop (1 in 1 000 000 000)  
-- Each unlocked achievement grants +10% production  
+- 超过 30 个成就，包括：  
+  - 里程碑：积累 ≥100 物质、1 k、1 M、1 B  
+  - 速通：在 10 分钟内完成蒸馏  
+  - 回归挑战：一天后重新打开游戏  
+  - 隐藏目标：空闲 5 分钟、点击空白处 10 次、随机故障掉落（十亿分之一）  
+- 每个已解锁成就提供 +10% 生产加成  
 
-## Controls
+## 操作
 
-- Click “Generate Matter” or press space (page must be focused)  
-- Use generator buttons or “Buy Max” to purchase Generators  
-- Open tabs on the right side: Prestige, Achievements, Statistics, Settings  
-- In Settings, you can save now, reset progress, export or import a save string  
+- 点击“生成物质”或按空格键（页面必须处于焦点）  
+- 使用生成器按钮或“购买最大”来购买生成器  
+- 打开右侧标签页：声望、成就、统计、设置  
+- 在设置中可以立即保存、重置进度、导出或导入存档字符串  
 
-## Translation
+## 翻译
 
-- Default text is Russian. Right click at any browser that is using chromium -> Translate to (your language name) to translate
+- 当前界面已汉化为中文；如需其他语言，可使用浏览器内置翻译。
 
-## Development
+## 开发
 
-- Stack: vanilla HTML, CSS, JavaScript (ES6)  
-- File structure:  
-  - index.html — layout and modals  
-  - css.css     — all styles and animations  
-  - js.js       — core game logic, save/load, UI updates  
+- 技术栈：原生 HTML、CSS、JavaScript（ES6）  
+- 文件结构：  
+  - index.html — 布局与弹窗  
+  - css.css     — 所有样式与动画  
+  - js.js       — 核心游戏逻辑、保存/加载、界面更新  
 
-## Contributing
+## 贡献
 
-1. Fork the repository  
-2. Create a branch (`git checkout -b feature/your-feature`)  
-3. Commit your changes (`git commit -am "Add new feature"`)  
-4. Push (`git push origin feature/your-feature`)  
-5. Open a Pull Request  
+1. Fork 本仓库  
+2. 创建分支（`git checkout -b feature/your-feature`）  
+3. 提交更改（`git commit -am "Add new feature"`）  
+4. 推送（`git push origin feature/your-feature`）  
+5. 发起 Pull Request  
 
-## License
+## 许可证
 
-This project is licensed under the MIT License. See the LICENSE file for details.
+本项目采用 MIT 许可证。详情见 LICENSE 文件。
 
-## Contact & Support
+## 联系与支持
 
-Creator: Swino4ka  
+作者：Swino4ka  
 - Boosty: https://boosty.to/swino4ka/donate  
 - Discord: @Swino4ka.  
 - Email: rybalalka@gmail.com  

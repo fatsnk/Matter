@@ -1,28 +1,28 @@
 const title = document.getElementById("glitchTitle");
-const original = "Matter";
+const original = "物质";
 const chars = "!@#$%^&*()_+-=[]{}|;:,.<>?/\\ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890";
 const glitchPhrases = [
-  "Привет из Японии!",
-  "Симуляция дала сбой...",
-  "20°C и полная пустота",
-  "Материя нестабильна",
-  "Вы достигли ∞",
-  "Измерения антиматерии...",
-  "Реальность разрушается...",
-  "Ничто не вечно",
-  "Вращение галактик нарушено",
-  "404: Вселенная не найдена",
-  "Сбой в матрице",
-  "Симуляция завершена",
-  "Параллельные миры",
-  "Время и пространство",
-  "Сквозь пространство и время",
-  "Сброс реальности",
-  "Проблемы с загрузкой",
-  "Ошибка: Неизвестная ошибка",
-  "Параллельные измерения",
-  "Проблемы с загрузкой",
-  "Сбой в матрице"
+  "来自日本的问候！",
+  "模拟出现故障...",
+  "20°C 与一片虚无",
+  "物质不稳定",
+  "你抵达了 ∞",
+  "反物质维度...",
+  "现实正在崩塌...",
+  "万物皆非永恒",
+  "星系旋转异常",
+  "404：未找到宇宙",
+  "矩阵发生故障",
+  "模拟已结束",
+  "平行世界",
+  "时间与空间",
+  "穿越时空",
+  "现实重置",
+  "加载出现问题",
+  "错误：未知错误",
+  "平行维度",
+  "加载出现问题",
+  "矩阵发生故障"
 ];
 const tabButtons = document.querySelectorAll(".tabBtn");
 const tabContent = document.getElementById("tabContent");
@@ -74,134 +74,134 @@ let gen1 = {
 const allAchievements = [
   {
     id: "matter100",
-    title: "Первые шаги",
-    description: "Накопи 100 материи",
+    title: "初次起步",
+    description: "积累 100 物质",
     condition: () => matter >= 100
   },
   {
     id: "matter1k",
-    title: "Маленький прорыв",
-    description: "Накопи 1,000 материи",
+    title: "小小突破",
+    description: "积累 1,000 物质",
     condition: () => matter >= 1_000
   },
   {
     id: "matter1m",
-    title: "Путь к миллиону",
-    description: "Накопи 1,000,000 материи",
+    title: "通往百万之路",
+    description: "积累 1,000,000 物质",
     condition: () => matter >= 1_000_000
   },
   {
     id: "matter1b",
-    title: "Дальше - только звёзды",
-    description: "Накопи 1,000,000,000 материи",
+    title: "接下来只有星辰",
+    description: "积累 1,000,000,000 物质",
     condition: () => matter >= 1_000_000_000
   },
   {
     id: "firstDistill",
-    title: "Чистота!",
-    description: "Соверши первую дестиляцию",
+    title: "纯净！",
+    description: "完成第一次蒸馏",
     condition: () => hasDistilledOnce
   },
   {
     id: "fastDistill",
-    title: "На горячем пару",
-    description: "Сделай дестиляцию в течение 10 минут после предыдущей",
+    title: "趁热蒸馏",
+    description: "在上次蒸馏后 10 分钟内再次蒸馏",
     condition: () => Date.now() - lastDistillTime < 10 * 60 * 1000 && hasDistilledOnce
   },
   {
     id: "firstReality",
-    title: "Реальность - это иллюзия",
-    description: "Слей свою первую реальность",
+    title: "现实只是幻象",
+    description: "完成第一次现实融合",
     condition: () => realityResets >= 1
   },
   {
     id: "comeBack",
-    title: "Ты вернулся!",
-    description: "Открой игру повторно после закрытия вкладки",
+    title: "你回来了！",
+    description: "关闭标签页后再次打开游戏",
     condition: () => sessionCount > 1
   },
   {
     id: "comeBackNextDay",
-    title: "Новый день - новые материи",
-    description: "Зайди в игру спустя сутки",
+    title: "新的一天，新的物质",
+    description: "间隔一天后再次进入游戏",
     condition: () => Date.now() - lastSessionTime > 24 * 60 * 60 * 1000
   },
   {
     id: "clickedPopup",
-    title: "Ого, ты успел!",
-    description: "Кликни по вылетевшему достижению",
+    title: "哇，你赶上了！",
+    description: "点击弹出的成就提示",
     condition: () => clickedAchievementPopup === true
   },
   {
     id: "resetStat",
-    title: "НЕЕЕЕЕЕТ!",
-    description: "Сбрось весь прогресс вручную через настройки",
+    title: "不——！",
+    description: "通过设置手动重置所有进度",
     condition: () => manualResetUsed === true
   },
   {
     id: "typingAntimatter",
-    title: "Это было бы странно",
-    description: "Введи 'antimatter dimensions' или 'измерения антиматерии'",
+    title: "这会有点奇怪",
+    description: "输入 'antimatter dimensions'、'измерения антиматерии' 或 '反物质维度'",
     condition: () => typedAntimatter === true
   },
   {
     id: "gainRate10",
-    title: "Завод запущен",
-    description: "Достигни 10 материи/сек",
+    title: "工厂启动",
+    description: "达到 10 物质/秒",
     condition: () => getMatterRate() >= 10
   },
   {
     id: "gainRate1000",
-    title: "Уже серьёзно",
-    description: "Достигни 1,000 материи/сек",
+    title: "开始认真了",
+    description: "达到 1,000 物质/秒",
     condition: () => getMatterRate() >= 1000
   },
   {
     id: "statClicker",
-    title: "Цифры… везде цифры",
-    description: "Открой вкладку статистики 10 раз",
+    title: "数字……到处都是数字",
+    description: "打开统计标签页 10 次",
     condition: () => statTabOpened >= 10,
     type: "secret"
   },  
   {
     id: "hover50times",
-    title: "Любопытный",
-    description: "Наведи на достижения 50 раз",
+    title: "好奇心旺盛",
+    description: "悬停成就 50 次",
     condition: () => achHoverCount >= 50,
     type: "secret"
   },  
   {
     id: "afkMaster",
-    title: "Мастер покоя",
-    description: "Ничего не делать 5 минут подряд",
+    title: "静止大师",
+    description: "连续 5 分钟什么都不做",
     condition: () => Date.now() - lastActivityTime >= 5 * 60 * 1000,
     type: "secret"
   },  
   {
     id: "clickNothing",
-    title: "…и тишина",
-    description: "Нажми 10 раз по пустому месту на экране",
+    title: "……然后一片寂静",
+    description: "点击屏幕空白处 10 次",
     condition: () => uselessClicks >= 10,
     type: "secret"
   },  
   {
     id: "secretImpossible",
-    title: "🕳️ Ошибка симуляции",
-    description: "Тебе не должно было это выпасть...",
+    title: "🕳️ 模拟错误",
+    description: "你本不该获得这个...",
     condition: () => Math.floor(Math.random() * 1_000_000_000) === 0,
     type: "secret"
   },
   {
     id: "scienceWrongWay",
-    title: "Наука пошла не туда",
-    description: "Иметь больше генераторов 3 уровня, чем первого",
+    title: "科学走偏了",
+    description: "拥有的 3 级生成器多于 1 级生成器",
     condition: () => generators[2].amount > generators[0].amount,
     type: "secret"
   },  
   {
     id: "fullCollection",
-    title: "Коллекционер",
-    description: "Получи все остальные достижения",
+    title: "收藏家",
+    description: "获得所有其他成就",
     condition: () => Object.values(achievements).filter(Boolean).length === allAchievements.length - 1
   }  
 ];
@@ -210,7 +210,7 @@ let achievements = {};
 
 document.addEventListener("keydown", (e) => {
   inputBuffer = (inputBuffer || "") + e.key.toLowerCase();
-  if (inputBuffer.includes("antimatterdimensions") || inputBuffer.includes("измеренияантиматерии")) {
+  if (inputBuffer.includes("antimatterdimensions") || inputBuffer.includes("измеренияантиматерии") || inputBuffer.includes("反物质维度")) {
     typedAntimatter = true;
   }
   if (inputBuffer.length > 50) inputBuffer = inputBuffer.slice(-50);
@@ -230,11 +230,11 @@ document.addEventListener("click", (e) => {
 
   if (id === "saveNowBtn") {
     saveGame();
-    alert("Игра сохранена!");
+    alert("游戏已保存！");
   }
 
   if (id === "resetBtn") {
-    if (confirm("Ты уверен, что хочешь сбросить весь прогресс?")) {
+    if (confirm("确定要重置所有进度吗？")) {
         matter = 0;
         totalMatter = 0;
         maxMatter = 0;
@@ -273,7 +273,7 @@ document.addEventListener("click", (e) => {
   if (id === "exportBtn") {
     const saveData = localStorage.getItem("matterSave");
     navigator.clipboard.writeText(saveData).then(() => {
-      alert("Сохранение скопировано в буфер обмена!");
+      alert("存档已复制到剪贴板！");
     });
   }
 
@@ -282,10 +282,10 @@ document.addEventListener("click", (e) => {
     try {
       const parsed = JSON.parse(importStr);
       localStorage.setItem("matterSave", JSON.stringify(parsed));
-      alert("Сохранение импортировано! Перезагружаем...");
+      alert("存档已导入！正在重新加载...");
       location.reload();
     } catch {
-      alert("Невозможно импортировать. Неверный формат!");
+      alert("无法导入，格式不正确！");
     }
   }
 });
@@ -316,7 +316,7 @@ function updateUI() {
   
     if (amountEl) amountEl.textContent = `${gen.amount}x`;
     if (priceEl) {
-      priceEl.textContent = `Цена: ${formatNumber(gen.cost)}`;
+      priceEl.textContent = `价格： ${formatNumber(gen.cost)}`;
       priceEl.classList.remove("affordable", "too-expensive");
       if (matter >= gen.cost) {
         priceEl.classList.add("affordable");
@@ -330,9 +330,9 @@ function updateUI() {
   const rate = gen1.amount * gen1.baseProduction * boost;
   const rateEl = document.getElementById("matterRate");
   if (rateEl) {
-    rateEl.textContent = `Производство: ${rate.toFixed(2)}/сек`;
+    rateEl.textContent = `生产： ${rate.toFixed(2)}/秒`;
   }
-  if (tabContent && tabContent.querySelector("h3")?.textContent === "📊 Статистика") {
+  if (tabContent && tabContent.querySelector("h3")?.textContent === "📊 统计") {
     tabContent.innerHTML = tabs.stats();
   }  
 }
@@ -406,7 +406,7 @@ function saveGame() {
   };
   localStorage.setItem("matterSave", JSON.stringify(saveData));
   updateLastSavedTime();
-  console.log("Игра сохранена!");
+  console.log("游戏已保存！");
 }
 
 function loadGame() {
@@ -453,7 +453,7 @@ function loadGame() {
         const maxToAdd = 3;
         for (let i = existingCount; i < existingCount + maxToAdd; i++) {
           generators.push({
-            name: `Генератор ${i + 1}`,
+            name: `生成器 ${i + 1}`,
             amount: 0,
             cost: Math.pow(10, i + 1),
             unlocked: false
@@ -480,7 +480,7 @@ function loadGame() {
     updateUI();
     renderGenerators();
     setTimeout(updateLastSavedTime, 100);
-    console.log("Игра загружена!");
+    console.log("游戏已加载！");
   }
 }
 
@@ -503,7 +503,7 @@ function closeAchievementModal() {
 function showAchievementPopup(text) {
   const el = document.createElement("div");
   el.className = "ach-popup";
-  el.textContent = `🏆 Достижение: ${text.length > 40 ? text.slice(0, 40) + '...' : text}`;
+  el.textContent = `🏆 成就： ${text.length > 40 ? text.slice(0, 40) + '...' : text}`;
   document.getElementById("achievementPopupContainer").appendChild(el);
 
   spawnAchievementConfetti();
@@ -579,12 +579,12 @@ const tabs = {
         const next = nextDistillCost();
       
         let html = `
-          <h3>💠 Престиж: Дестилляция</h3>
-          <p>Ты можешь получить <strong>${available}</strong> очков дестилляции (ОД).</p>
-          <p><strong>Текущие очки дестилляции (ОД):</strong> ${distillPoints}</p>
-          <p class="distill-next-cost">Следующее ОД через: <strong>${formatNumber(next)}</strong> материи</p>
+          <h3>💠 声望：蒸馏</h3>
+          <p>你可以获得 <strong>${available}</strong> 蒸馏点数（DP）。</p>
+          <p><strong>当前蒸馏点数（DP）：</strong> ${distillPoints}</p>
+          <p class="distill-next-cost">下一个 DP 还需： <strong>${formatNumber(next)}</strong> 物质</p>
           <div class="distill-controls">
-            <button onclick="performDistill()">Дестиллировать</button>
+            <button onclick="performDistill()">蒸馏</button>
             <button class="info-btn" onclick="openDistillInfo()">ℹ️</button>
           </div>
         `;
@@ -592,15 +592,15 @@ const tabs = {
         if (distillUpgrades.unlockHardPrestige) {
           const currentMult = Math.max(1, Math.floor(Math.pow(totalMatter / 1e6, 0.25)));
           html += `
-            <h4 style="margin-top: 30px;">🌀 Слияние Реальностей</h4>
-            <p>Сброс всего прогресса (включая генераторы и дестилляцию)</p>
-            <p><strong>Множитель производства после слияния:</strong> ${currentMult}x</p>
+            <h4 style="margin-top: 30px;">🌀 现实融合</h4>
+            <p>重置所有进度（包括生成器和蒸馏）</p>
+            <p><strong>融合后的生产倍率：</strong> ${currentMult}x</p>
             <div class="distill-controls">
-            <button onclick="performRealityReset()">Слить реальность</button>
+            <button onclick="performRealityReset()">融合现实</button>
             <button class="info-btn" onclick="openRealityInfo()">ℹ️</button>
             </div>
-            <p><strong>Количество слияний:</strong> ${realityResets}</p>
-            <p><strong>Текущий буст производства:</strong> ${realityBoost.toFixed(2)}x</p>
+            <p><strong>融合次数：</strong> ${realityResets}</p>
+            <p><strong>当前生产加成：</strong> ${realityBoost.toFixed(2)}x</p>
           `;
         }
       
@@ -627,8 +627,8 @@ const tabs = {
         }).join('');
       
         return `
-          <h3>🏆 Достижения</h3>
-          <p class="ach-progress-text">${unlockedCount} / ${totalCount} получено (${percent}%)</p>
+          <h3>🏆 成就</h3>
+          <p class="ach-progress-text">${unlockedCount} / ${totalCount} 已获得 (${percent}%)</p>
           <div class="ach-progress-bar">
             <div class="ach-progress-fill" style="width: ${percent}%"></div>
           </div>
@@ -638,25 +638,25 @@ const tabs = {
     stats: () => {
         let genList = generators.map((g, i) => `<li>${g.name}: ${g.amount}x</li>`).join('');
         return `
-          <h3>📊 Статистика</h3>
+          <h3>📊 统计</h3>
           <ul>
-            <li><strong>Текущая материя:</strong> ${formatNumber(Math.floor(matter))}</li>
-            <li><strong>Всего накоплено материи:</strong> ${formatNumber(Math.floor(totalMatter))}</li>
-            <li><strong>Максимум материи:</strong> ${formatNumber(Math.floor(maxMatter))}</li>
-            <li><strong>Макс. производство/сек:</strong> ${formatNumber(maxProduction.toFixed(2))}</li>
-            <li><strong>Всего генераторов:</strong> ${formatNumber(generators.reduce((a, g) => a + g.amount, 0))}</li>
-            <li><strong>По уровням:</strong><ul>${genList}</ul></li>
+            <li><strong>当前物质：</strong> ${formatNumber(Math.floor(matter))}</li>
+            <li><strong>累计获得物质：</strong> ${formatNumber(Math.floor(totalMatter))}</li>
+            <li><strong>最高物质：</strong> ${formatNumber(Math.floor(maxMatter))}</li>
+            <li><strong>最高生产/秒：</strong> ${formatNumber(maxProduction.toFixed(2))}</li>
+            <li><strong>生成器总数：</strong> ${formatNumber(generators.reduce((a, g) => a + g.amount, 0))}</li>
+            <li><strong>按等级：</strong><ul>${genList}</ul></li>
           </ul>
         `;
       },
     settings: `
-      <h3>⚙️ Настройки</h3>
-      <button id="saveNowBtn">💾 Сохранить сейчас</button>
-      <button id="resetBtn">🗑️ Сбросить прогресс</button>
-      <button id="exportBtn">📤 Экспорт</button>
-      <button id="importBtn">📥 Импорт</button>
-      <input type="text" id="importField" placeholder="Вставьте сохранение" style="width:100%; margin-top: 10px;" />
-      <p style="margin-top: 10px;">Последнее сохранение: <span id="lastSavedTime">-</span></p>
+      <h3>⚙️ 设置</h3>
+      <button id="saveNowBtn">💾 立即保存</button>
+      <button id="resetBtn">🗑️ 重置进度</button>
+      <button id="exportBtn">📤 导出</button>
+      <button id="importBtn">📥 导入</button>
+      <input type="text" id="importField" placeholder="粘贴存档" style="width:100%; margin-top: 10px;" />
+      <p style="margin-top: 10px;">上次保存： <span id="lastSavedTime">-</span></p>
     `
 };
 
@@ -669,10 +669,10 @@ tabButtons.forEach(btn => {
 });
 
 const generators = [
-  { name: "Генератор 1", amount: 0, baseProduction: 1, cost: 10, unlocked: true },
-  { name: "Генератор 2", amount: 0, cost: 100, unlocked: false },
-  { name: "Генератор 3", amount: 0, cost: 1000, unlocked: false },
-  { name: "Генератор 4", amount: 0, cost: 10000, unlocked: false },
+  { name: "生成器 1", amount: 0, baseProduction: 1, cost: 10, unlocked: true },
+  { name: "生成器 2", amount: 0, cost: 100, unlocked: false },
+  { name: "生成器 3", amount: 0, cost: 1000, unlocked: false },
+  { name: "生成器 4", amount: 0, cost: 10000, unlocked: false },
 ];
 
 function renderGenerators() {
@@ -687,13 +687,13 @@ function renderGenerators() {
     section.innerHTML = `
     <h2>${gen.name}</h2>
     <div class="gen-meta">
-      <div class="gen-price" id="gen${index}-price">Цена: ${formatNumber(gen.cost)}</div>
+      <div class="gen-price" id="gen${index}-price">价格： ${formatNumber(gen.cost)}</div>
       <div class="gen-amount" id="gen${index}-amount">${formatNumber(gen.amount)}x</div>
     </div>
     <div class="generator-buttons">
-      <button onclick="buyGenerator(${index}, 1)">Купить 1</button>
-      <button onclick="buyGenerator(${index}, 10)">Купить 10</button>
-      <button onclick="buyMaxGenerator(${index})">Купить макс</button>
+      <button onclick="buyGenerator(${index}, 1)">购买 1</button>
+      <button onclick="buyGenerator(${index}, 10)">购买 10</button>
+      <button onclick="buyMaxGenerator(${index})">购买最大</button>
     </div>
     `;
 
@@ -745,7 +745,7 @@ function buyMaxGenerator(index) {
   }
 
   if (bought > 0) {
-    const msg = `+${bought} ${gen.name}(ов)`;
+    const msg = `+${bought} ${gen.name}`;
     spawnClickEffectCenter(msg);
   }
 
@@ -808,7 +808,7 @@ function spawnClickEffectCenter(text) {
 function performDistill() {
   const earned = calculateDistillPoints();
   if (earned < 1) {
-    alert("Недостаточно материи для дестилляции.");
+    alert("物质不足，无法蒸馏。");
     return;
   }
 
@@ -922,8 +922,8 @@ function closeShop() {
 const realityShopUpgrades = [
     {
         id: "timeAccelerator",
-        title: "Ускорение времени",
-        description: "Увеличивает количество тиков с 10 до 13 в секунду, ускоряя всю игру.",
+        title: "时间加速",
+        description: "将每秒刻数从 10 提升到 13，加快整局游戏。",
         cost: 1
     }
   ];
@@ -984,50 +984,50 @@ function updateShopUI() {
   const upgrades = [
     {
         id: "unlockGen5",
-        title: "Новые горизонты",
-        description: "Разблокирует Генератор 5 и выше",
+        title: "新视野",
+        description: "解锁 5 级及以上生成器",
         cost: 12
     },      
     {
       id: "boostGen1",
-      title: "Усиление Генератора 1 в 1.2x",
-      description: "Навсегда увеличивает производство Генератора 1.",
+      title: "1 级生成器强化 1.2x",
+      description: "永久提高 1 级生成器的产量。",
       cost: 2
     },
     {
       id: "boostGen2",
-      title: "Буст Генератора 2 в 1.2x",
-      description: "Увеличивает силу второго генератора навсегда.",
+      title: "2 级生成器加成 1.2x",
+      description: "永久提高 2 级生成器的效果。",
       cost: 3
     },
     {
       id: "boostGen3",
-      title: "Буст Генератора 3 в 1.2x",
-      description: "Увеличивает силу третьего генератора навсегда.",
+      title: "3 级生成器加成 1.2x",
+      description: "永久提高 3 级生成器的效果。",
       cost: 5
     },
     {
       id: "boostGen4",
-      title: "Буст Генератора 4 в 1.2x",
-      description: "Увеличивает силу четвёртого генератора навсегда.",
+      title: "4 级生成器加成 1.2x",
+      description: "永久提高 4 级生成器的效果。",
       cost: 8
     },
     {
       id: "cheaperGens",
-      title: "Сжатие цен",
-      description: "Все генераторы стоят на 10% меньше.",
+      title: "价格压缩",
+      description: "所有生成器价格降低 10%。",
       cost: 15
     },
     {
       id: "starterPack",
-      title: "Двойной старт",
-      description: "После дестиляции ты начинаешь с 10 генераторов первого уровня.",
+      title: "双倍开局",
+      description: "蒸馏后开局拥有 10 个 1 级生成器。",
       cost: 6
     },
     {
       id: "unlockHardPrestige",
-      title: "Слияния Реальностей",
-      description: "Открывает жёсткий престиж с постоянным бустом ко всему.",
+      title: "现实融合",
+      description: "解锁带有永久全局加成的硬重置声望。",
       cost: 10
     }
   ];  
@@ -1041,7 +1041,7 @@ function updateShopUI() {
     const li = document.createElement("li");
     li.className = `shop-item ${isBought ? 'bought' : canBuy ? 'can-buy' : 'locked'}`;
     li.innerHTML = `
-      <div class="shop-price"><strong>${upg.cost} ОД</strong></div>
+      <div class="shop-price"><strong>${upg.cost} DP</strong></div>
       <div class="shop-info">
         <div class="shop-title">${upg.title}</div>
         <div class="shop-desc">${upg.description}</div>
@@ -1087,7 +1087,7 @@ function createConfettiEffect() {
 }
 
 function performRealityReset() {
-  if (!confirm("Ты точно хочешь слить реальность? Это сбросит весь прогресс!")) return;
+  if (!confirm("确定要融合现实吗？这会重置所有进度！")) return;
 
   const vortex = document.getElementById("realityCollapseAnimation");
   vortex.classList.remove("hidden");
@@ -1123,7 +1123,7 @@ function performRealityReset() {
     saveGame();
     setTimeout(() => {
       vortex.classList.add("hidden");
-      alert("Ты слил реальность. Всё... начинается заново. Но с бустом ✨");
+      alert("你融合了现实。一切……重新开始。但这次带着加成 ✨");
     }, 2000);
   }, 500);
 }
