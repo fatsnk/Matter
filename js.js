@@ -41,6 +41,7 @@ let timeUpgradeActive = false;
 let realityUpgradesOwned = {
     timeAccelerator: false
   };
+let timeBoostCooldownUntil = 0;
 let lastActivityTime = Date.now();
 let uselessClicks = 0;
 let achHoverCount = 0;
@@ -371,12 +372,60 @@ setInterval(() => {
     }
   });  
   updateUI();
+  updateTimeBoostUI();
 }, ticksPerSecond * 10);
 
 function getMatterRate() {
   const gen1 = generators[0];
   const boost = calculateTotalBoost();
   return gen1.amount * gen1.baseProduction * boost * realityBoost * calculateAchievementBoost();
+}
+
+function grantTimeBoost(hours) {
+  const now = Date.now();
+  if (now < timeBoostCooldownUntil) {
+    const minutesLeft = Math.ceil((timeBoostCooldownUntil - now) / 60000);
+    alert(`时间加速正在冷却中，还需 ${minutesLeft} 分钟。`);
+    return;
+  }
+
+  const safeHours = Number(hours) || 0;
+  const gain = getMatterRate() * safeHours * 60 * 60;
+  if (gain <= 0) {
+    alert("当前没有自动生产，先购买至少 1 个生成器吧。");
+    return;
+  }
+
+  matter += gain;
+  totalMatter += gain;
+  if (matter > maxMatter) maxMatter = matter;
+  timeBoostCooldownUntil = now + 60 * 1000;
+
+  spawnClickEffectCenter(`+${formatNumber(gain)} 物质`);
+  updateTimeBoostUI();
+  updateUI();
+  saveGame();
+}
+
+function updateTimeBoostUI() {
+  const buttons = document.querySelectorAll(".timeSkipBtn");
+  if (!buttons.length) return;
+
+  const now = Date.now();
+  const isCoolingDown = now < timeBoostCooldownUntil;
+  const minutesLeft = Math.ceil((timeBoostCooldownUntil - now) / 60000);
+
+  buttons.forEach(button => {
+    button.disabled = isCoolingDown;
+    button.title = isCoolingDown ? `冷却剩余 ${minutesLeft} 分钟` : "立即获得对应时长的自动生产收益";
+  });
+
+  const hint = document.getElementById("timeBoostHint");
+  if (hint) {
+    hint.textContent = isCoolingDown
+      ? `冷却剩余约 ${minutesLeft} 分钟，稍后可再次领取。`
+      : "立即领取离线收益，加快下一次升级。";
+  }
 }
 
 function saveGame() {
@@ -402,6 +451,8 @@ function saveGame() {
     hasDistilledOnce,
     realityResets,
     realityBoost,
+    realityUpgradesOwned,
+    timeBoostCooldownUntil,
     lastSaved: Date.now()
   };
   localStorage.setItem("matterSave", JSON.stringify(saveData));
@@ -433,6 +484,8 @@ function loadGame() {
     hasDistilledOnce = data.hasDistilledOnce || false;
     realityResets = data.realityResets || 0;
     realityBoost = data.realityBoost || 1;
+    realityUpgradesOwned = { ...realityUpgradesOwned, ...(data.realityUpgradesOwned || {}) };
+    timeBoostCooldownUntil = data.timeBoostCooldownUntil || 0;
 
     if (realityResets > 0) {
         document.getElementById("openRealityShopBtn")?.classList.remove("hidden");
@@ -776,6 +829,10 @@ document.getElementById("generateMatterBtn").addEventListener("click", (e) => {
   matter += gain;
   updateUI();
   spawnClickEffect(e.clientX, e.clientY, gain);
+});
+
+document.querySelectorAll(".timeSkipBtn").forEach(button => {
+  button.addEventListener("click", () => grantTimeBoost(button.dataset.hours));
 });
 
 function spawnClickEffect(x, y, amount) {
@@ -1194,3 +1251,4 @@ renderGenerators();
 updateUI();
 autoSaveLoop();
 updateRealityShopUI();
+updateTimeBoostUI();

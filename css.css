@@ -1,6 +1,6 @@
 body {
   margin: 0;
-  padding: 20px;
+  padding: 20px 20px 120px;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(-45deg, #1b1229, #150f2b, #231746, #0f0820);
   background-size: 400% 400%;
@@ -9,6 +9,10 @@ body {
   max-width: 800px;
   margin: 0 auto;
   box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
 }
 
 @keyframes bgMove {
@@ -73,28 +77,65 @@ section h2 {
   margin-bottom: 12px;
 }
 
-footer {
-  text-align: center;
-  padding: 5px;
-  background: rgba(27,22,55,0.8);
-  border-radius: 8px;
+.utility-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  background: rgba(20, 25, 38, 0.92);
+  border: 1px solid rgba(158, 184, 219, 0.22);
+  border-radius: 16px 16px 0 0;
   position: fixed;
   bottom: 0;
-  left: 0;
+  left: 50%;
   width: 100%;
+  max-width: 960px;
+  transform: translateX(-50%);
   color: #fff;
-  text-align: center;
   z-index: 999;
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(12px);
 }
 
-footer a {
-  color: #c4b5fd;
-  margin: 0 6px;
-  text-decoration: none;
+.utility-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 190px;
+  text-align: left;
 }
 
-footer a:hover {
-  color: #fff;
+.utility-copy strong {
+  color: #a8c5e9;
+  letter-spacing: 0.04em;
+}
+
+.utility-copy span {
+  color: #b8c0d2;
+  font-size: 0.86rem;
+}
+
+.time-boost-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 8px;
+  flex: 1;
+}
+
+.time-boost-actions button {
+  margin: 0;
+  max-width: none;
+  padding: 10px 12px;
+  border: 1px solid rgba(141, 196, 255, 0.24);
+  background: linear-gradient(135deg, #2b5f8a, #446b9f);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.time-boost-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
 }
 
 #openMenuBtn {
@@ -192,6 +233,7 @@ footer a:hover {
   gap: 40px;
   max-width: 1200px;
   margin: 0 auto;
+  width: min(100%, 1200px);
 }
 
 #leftPanel {
@@ -216,6 +258,8 @@ footer a:hover {
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
+  overflow-x: auto;
+  padding-bottom: 4px;
 }
 
 .tabBtn {
@@ -284,6 +328,12 @@ footer a:hover {
   padding: 8px 12px;
   font-size: 0.85rem;
   flex: 1;
+}
+
+.generator-buttons button,
+.tabBtn,
+.time-boost-actions button {
+  min-height: 42px;
 }
 
 .gen-meta {
@@ -617,23 +667,6 @@ footer a:hover {
   transition: width 0.3s ease;
 }
 
-.boosty {
-  margin-bottom: 10px;
-  border-radius: 8px;
-}
-
-.kostylara {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-}
-
-.kostylara img {
-  margin: 0;
-}
-
 #glitchTitle {
   font-family: 'Orbitron', monospace;
   font-size: 48px;
@@ -716,5 +749,174 @@ footer a:hover {
   }
   100% {
     transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    max-width: none;
+    padding: 16px 14px 190px;
+  }
+
+  h1 {
+    margin-bottom: 22px;
+  }
+
+  #glitchTitle {
+    font-size: clamp(2rem, 12vw, 3rem);
+    line-height: 1.15;
+    word-break: break-word;
+  }
+
+  #gameContainer {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  #leftPanel,
+  #rightPanel {
+    width: 100%;
+    min-width: 0;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  #rightPanel {
+    padding: 14px;
+  }
+
+  #tabContent {
+    padding: 14px;
+  }
+
+  .utility-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .utility-copy {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .time-boost-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .time-boost-actions button {
+    padding: 10px 8px;
+    font-size: 0.86rem;
+  }
+
+  #openShopBtn {
+    right: 14px;
+    bottom: 124px;
+  }
+
+  #openRealityShopBtn {
+    left: 14px;
+    bottom: 124px;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 12px 10px 250px;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  button {
+    padding: 12px 14px;
+  }
+
+  .modal {
+    align-items: flex-start;
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .modal-content {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100vh - 24px);
+    padding: 24px 14px 18px;
+  }
+
+  #menuTabs {
+    gap: 8px;
+    margin: 0 -4px 14px;
+  }
+
+  .tabBtn {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 10px 12px;
+  }
+
+  .generator-buttons {
+    flex-direction: column;
+  }
+
+  .generator-buttons button {
+    width: 100%;
+  }
+
+  .gen-meta,
+  .shop-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .shop-price {
+    min-width: 0;
+    margin-right: 0;
+    text-align: left;
+  }
+
+  .ach-grid {
+    grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+    gap: 8px;
+  }
+
+  .ach-box {
+    width: 100%;
+    min-height: 52px;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .time-boost-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .time-boost-actions button {
+    font-size: 0.95rem;
+  }
+
+  #openShopBtn,
+  #openRealityShopBtn {
+    bottom: 190px;
+    width: 46px;
+    height: 46px;
+  }
+
+  #achievementPopupContainer {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .ach-popup {
+    max-width: none;
+    white-space: normal;
   }
 }
